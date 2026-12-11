@@ -504,7 +504,8 @@ async function loadAssets() {
   IMG.pipe_body_flip = flipV(IMG.pipe_body);
   IMG.pipe_cap_flip = flipV(IMG.pipe_cap);
   for (const [key, name] of [['light', 'glyphs_light'], ['dark', 'glyphs_dark'], ['button', 'glyphs_button'], ['white', 'glyphs_white']]) {
-    const txt = await (await fetch('art/' + name + '.txt')).text();
+    // art/glyphs.js 가 있으면 그걸 쓴다 (파일을 더블클릭해서 열면 fetch가 막히므로)
+    const txt = window.GLYPHS && window.GLYPHS[name] ? window.GLYPHS[name] : await (await fetch('art/' + name + '.txt')).text();
     const map = new Map();
     let i = 0;
     for (const line of txt.split('\n')) {
